@@ -1,46 +1,55 @@
 # Nathan Mauro
 
-I run Claude Code and Codex on my Mac and answer them from my phone. I build tools to keep track
-of the work when I switch terminals, devices or agents.
+I build tools to test the rules I give coding agents and to pick up work across sessions. I use
+Claude Code and Codex every day.
 
-[Herd](https://github.com/nathanmauro/herd) shows me which agents need an answer across Rex,
-Herdr and T3 Code. Try it with Node.js 22 or newer. The demo uses five fictional sessions.
+## Does a rule change what the agent does?
 
-```sh
-npx @nathanmauro/herd@0.1.0 demo
-```
+On 2026-11-23 I added a rule against chaining `cd` with a command that writes. In my main
+sessions, a regex for that shape matched 94.6 per 1,000 Bash calls before the rule and 108.8
+after (2026-10-30 to 2026-12-13). The regex has false positives and misses, and the work changed,
+so the count can't say whether the rule did anything.
 
-Already running Rex on a Mac? Replace `demo` with `overview rex` for a read-only view of your
-sessions. Use `overview herdr` for Herdr or `overview t3` for T3 Code.
+[Nocebo][nocebo] is how I want to find out: replay the moment before the agent ran that command,
+with the rule and without, judge the next action, and block it so nothing runs. `claude plugin
+eval` already runs with/without arms from a seeded history, so I start there. The open question
+is whether one rule can be isolated that cleanly. Nocebo has no usable release yet; the repo is a
+placeholder.
 
 ## What did we decide yesterday?
 
 [Black Box](https://github.com/nathanmauro/black-box) is where my agents leave decisions and
-handoffs for each other. I want the next session to know what we tried, why we picked one
-approach and what still needs checking.
+handoffs for each other. Codex records why it picked an approach and what is still open. Claude
+Code recalls it in a fresh session. It runs locally on SQLite and needs no model.
 
-[Watch Claude pick up a decision from Codex][recall].
-The recording uses the local API with example data.
+From 2026-10-30 to 2026-12-13, 825 of my 1,524 sessions with at least 30 assistant lines called
+its handoff tool (54%) and 246 called recall (16%). Writing is the easy half.
+
+[Watch Claude pick up a decision from Codex][recall]. The recording uses example data.
+
+## Which agent needs me?
+
+[Herd](https://github.com/nathanmauro/herd) lists sessions across Rex, Herdr and T3 Code and shows
+which one is waiting for an answer. The demo needs Node.js 22 or newer, runs offline and shows
+five fictional sessions.
+
+```sh
+npx @nathanmauro/herd@0.1.1 demo
+```
 
 ## Should this reply go through?
 
 An agent asks for an export format. I type “Use CSV.” Before I tap Send, another session takes
-over the same tab. Did it inherit the question, or did I just reuse the tab?
+over the same tab. Did it inherit the question?
 
 [![Only the session that inherits the question gets the reply.](reply-race.gif)][replay]
 
-I publish experiments like this in the [Agent Field Manual][manual].
-[Run all six simulated cases offline][replay], including the one where the reply arrives and
-the receipt gets lost.
+[Run the six cases offline][replay]. More in the [Agent Field Manual][manual]. I answer from my
+phone with [Rex App](https://github.com/nathanmauro/rex-app).
 
-## How do I answer from my phone?
+Notes and measurements: [nathanmauro.io](https://nathanmauro.io)
 
-I built [Rex App](https://github.com/nathanmauro/rex-app). Most days I use it with Herdr.
-
-It’s an independent client for Rex and Herdr. I use the Android app on my Pixel to read the
-last few turns and answer a question. Setup still takes a local build, a bridge on the Mac
-and Tailscale.
-
+[nocebo]: https://github.com/nathanmauro/nocebo
 [recall]: https://github.com/nathanmauro/black-box/blob/main/docs/assets/demo.gif
 [manual]: https://github.com/nathanmauro/agent-field-manual
 [replay]: https://github.com/nathanmauro/agent-field-manual/tree/main/examples/reply-race
