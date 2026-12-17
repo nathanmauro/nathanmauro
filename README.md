@@ -1,7 +1,19 @@
 # Nathan Mauro
 
-I build tools to test the rules I give coding agents and to pick up work across sessions. I use
-Claude Code and Codex every day.
+I'm a full-stack engineer, strongest on the backend: Java and Spring services, integrations,
+search, data pipelines and cloud tooling. I also build tools to pick up work across coding-agent
+sessions and to test the rules I give the agents. I use Claude Code and Codex every day.
+
+## What did we decide yesterday?
+
+[Black Box](https://github.com/nathanmauro/black-box) is where my agents leave decisions and
+handoffs for each other. Codex records why it picked an approach and what is still open. Claude
+Code recalls it in a fresh session. It runs locally on SQLite and needs no model.
+
+From 2026-10-30 to 2026-12-13, 825 of my 1,524 sessions with at least 30 assistant lines called
+its handoff tool (54%) and 246 called recall (16%). Writing is the easy half.
+
+[Watch Claude pick up a decision from Codex][recall]. The recording uses example data.
 
 ## Does a rule change what the agent does?
 
@@ -15,17 +27,6 @@ with the rule and without, judge the next action, and block it so nothing runs. 
 eval` already runs with/without arms from a seeded history, so I start there. The open question
 is whether one rule can be isolated that cleanly. Nocebo has no usable release yet; the repo is a
 placeholder.
-
-## What did we decide yesterday?
-
-[Black Box](https://github.com/nathanmauro/black-box) is where my agents leave decisions and
-handoffs for each other. Codex records why it picked an approach and what is still open. Claude
-Code recalls it in a fresh session. It runs locally on SQLite and needs no model.
-
-From 2026-10-30 to 2026-12-13, 825 of my 1,524 sessions with at least 30 assistant lines called
-its handoff tool (54%) and 246 called recall (16%). Writing is the easy half.
-
-[Watch Claude pick up a decision from Codex][recall]. The recording uses example data.
 
 ## Which agent needs me?
 
