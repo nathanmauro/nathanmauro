@@ -8,7 +8,8 @@ sessions and to test the rules I give the agents. I use Claude Code every day an
 
 [Black Box](https://github.com/nathanmauro/black-box) is where my agents leave decisions and
 handoffs for each other. Codex records why it picked an approach and what is still open. Claude
-Code recalls it in a fresh session. It runs locally on SQLite and needs no model.
+Code recalls it in a fresh session, or the other way around. It runs locally on SQLite and needs
+no model.
 
 From 2026-10-30 to 2026-12-13, 825 of my 1,524 Claude Code sessions with at least 30 assistant
 lines called Black Box's handoff tool (54%) and 246 called recall (16%). Writing is the easy half.
