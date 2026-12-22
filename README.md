@@ -32,8 +32,8 @@ placeholder.
 ## Which agent needs me?
 
 [Herd](https://github.com/nathanmauro/herd) lists sessions across Rex, Herdr and T3 Code and shows
-which one is waiting for an answer. The demo needs Node.js 22 or newer, runs offline and shows
-five fictional sessions.
+which one is waiting for an answer. The demo needs Node.js 22 or newer, runs offline once
+installed and shows five fictional sessions.
 
 ```sh
 npx @nathanmauro/herd@0.1.1 demo
