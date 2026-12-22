@@ -2,7 +2,7 @@
 
 I'm a full-stack engineer, strongest on the backend: Java and Spring services, integrations,
 search, data pipelines and cloud tooling. I also build tools to pick up work across coding-agent
-sessions and to test the rules I give the agents. I use Claude Code and Codex every day.
+sessions and to test the rules I give the agents. I use Claude Code every day and Codex most days.
 
 ## What did we decide yesterday?
 
@@ -10,17 +10,17 @@ sessions and to test the rules I give the agents. I use Claude Code and Codex ev
 handoffs for each other. Codex records why it picked an approach and what is still open. Claude
 Code recalls it in a fresh session. It runs locally on SQLite and needs no model.
 
-From 2026-10-30 to 2026-12-13, 825 of my 1,524 sessions with at least 30 assistant lines called
-its handoff tool (54%) and 246 called recall (16%). Writing is the easy half.
+From 2026-10-30 to 2026-12-13, 825 of my 1,524 Claude Code sessions with at least 30 assistant
+lines called Black Box's handoff tool (54%) and 246 called recall (16%). Writing is the easy half.
 
-[Watch Claude pick up a decision from Codex][recall]. The recording uses example data.
+[Watch a simulated handoff from Codex to Claude][recall]. The recording uses example data.
 
 ## Does a rule change what the agent does?
 
-On 2026-11-23 I added a rule against chaining `cd` with a command that writes. In my main
-sessions, a regex for that shape matched 94.6 per 1,000 Bash calls before the rule and 108.8
-after (2026-10-30 to 2026-12-13). The regex has false positives and misses, and the work changed,
-so the count can't say whether the rule did anything.
+On 2026-11-23 I added a rule against chaining `cd` with a command that writes. In my main Claude
+Code sessions, a regex for that shape matched 94.6 per 1,000 Bash calls before the rule and
+108.8 after (2026-10-30 to 2026-12-13). The regex has false positives and misses, and the work
+changed, so the count can't say whether the rule did anything.
 
 [Nocebo][nocebo] is how I want to find out: replay the moment before the agent ran that command,
 with the rule and without, judge the next action, and block it so nothing runs. `claude plugin
