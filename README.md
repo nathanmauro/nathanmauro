@@ -12,7 +12,7 @@ Code recalls it in a fresh session, or the other way around. It runs locally on 
 no model.
 
 From 2026-10-30 to 2026-12-13, 825 of my 1,524 Claude Code sessions with at least 30 assistant
-lines called Black Box's handoff tool (54%) and 246 called recall (16%). Writing is the easy half.
+lines called Black Box's handoff tool (54%) and 246 called recall (16%).
 
 [Watch a simulated handoff from Codex to Claude][recall]. The recording uses example data.
 
