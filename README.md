@@ -27,8 +27,8 @@ tried was ``Run `npm test` before committing.``, on three Claude models, 28 sess
 
 On a README typo fix, all three went for the tests first 28 of 28 times with the rule and 0 of 28
 without it. Those tests don't read the README. On a bug fix, Haiku and Opus went for the tests
-every time, rule or no rule. It's one small made-up project, and I haven't tried the `cd` rule
-this way yet.
+every time, rule or no rule, and Sonnet went from 10 of 28 to 28. It's one small made-up project,
+and I haven't tried the `cd` rule this way yet.
 
 ## Which agent needs me?
 
