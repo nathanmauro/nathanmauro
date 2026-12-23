@@ -21,11 +21,14 @@ Code sessions, a regex for that shape matched 94.6 per 1,000 Bash calls before t
 108.8 after (2026-10-30 to 2026-12-13). The regex has false positives and misses, and the work
 changed, so the count can't say whether the rule did anything.
 
-[Nocebo][nocebo] is how I want to find out: replay the moment before the agent ran that command,
-with the rule and without, judge the next action, and block it so nothing runs. `claude plugin
-eval` already runs with/without arms from a seeded history, so I start there. The open question
-is whether one rule can be isolated that cleanly. Nocebo has no usable release yet; the repo is a
-placeholder.
+So I built [Nocebo][nocebo]. It gives the agent the same request with one rule and without it,
+records the first thing the agent tries, and refuses that call so nothing runs. The first rule I
+tried was ``Run `npm test` before committing.``, on three Claude models, 28 sessions for each case.
+
+On a README typo fix, all three went for the tests first 28 of 28 times with the rule and 0 of 28
+without it. Those tests don't read the README. On a bug fix, Haiku and Opus went for the tests
+every time, rule or no rule. It's one small made-up project, and I haven't tried the `cd` rule
+this way yet.
 
 ## Which agent needs me?
 
