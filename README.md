@@ -1,6 +1,6 @@
 I'm a full-stack engineer, strongest on the backend: Java and Spring services, integrations,
-search, data pipelines and cloud tooling. I also build tools to pick up work across coding-agent
-sessions and to test the rules I give the agents. I use Claude Code every day and Codex most days.
+search and cloud tooling. I also build tools to pick up work across coding-agent sessions and to
+test the rules I give the agents. I use Claude Code every day and Codex most days.
 
 ## What did we decide yesterday?
 
