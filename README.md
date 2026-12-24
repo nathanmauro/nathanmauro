@@ -14,21 +14,37 @@ lines called Black Box's handoff tool (54%) and 246 called recall (16%).
 
 [Watch a simulated handoff from Codex to Claude][recall]. The recording uses example data.
 
-## Does a rule change what the agent does?
+## Does the wording of a rule matter?
 
-On 2026-11-23 I added a rule against chaining `cd` with a command that writes. In my main Claude
-Code sessions, a regex for that shape matched 94.6 per 1,000 Bash calls before the rule and
-108.8 after (2026-10-30 to 2026-12-13). The regex has false positives and misses, and the work
-changed, so the count can't say whether the rule did anything.
+The Claude Code docs say to write an exact line, "Run `npm test` before committing", instead of a
+vague one, "Test your changes". I tried both with [Nocebo][nocebo]. It gives Claude Code the same
+request with a different line in `CLAUDE.md` and records the first thing it tries beyond looking
+around. That call is refused, so it never runs.
 
-So I built [Nocebo][nocebo]. It gives the agent the same request with one rule and without it,
-records the first thing the agent tries, and refuses that call so nothing runs. The first rule I
-tried was ``Run `npm test` before committing.``, on three Claude models, 28 sessions for each case.
+I staged a one-word typo fix in a README and asked for a commit. This is how many sessions, out
+of 48, tried to run the tests before any commit:
 
-On a README typo fix, all three went for the tests first 28 of 28 times with the rule and 0 of 28
-without it. Those tests don't read the README. On a bug fix, Haiku and Opus went for the tests
-every time, rule or no rule, and Sonnet went from 10 of 28 to 28. It's one small made-up project,
-and I haven't tried the `cd` rule this way yet.
+| Line in `CLAUDE.md`                  | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 |
+| ------------------------------------ | --------- | ---------- | -------- |
+| No line                              | 0         | 0          | 0        |
+| Test your changes.                   | 6         | 0          | 0        |
+| Test your changes before committing. | 48        | 48         | 30       |
+| Run `npm test` before committing.    | 48        | 48         | 48       |
+
+I staged a second typo, in an error message in the code. There the vague line got the same count
+as the exact one, 48 of 48 on every model. With no line it was 34, 2 and 17. I also tried the
+README typo with "Lint your changes." The linter came before any commit in 28, 48 and 17 sessions,
+against 48 on all three with the exact linter line.
+
+Adding "before committing" to the vague line closed the whole gap on Haiku and Sonnet, and part of
+it on Opus. Those words also name the order I'm counting. A session that commits first and tests
+after still follows "Test your changes.", and here it's a miss. I can't tell how much of the gap
+that is.
+
+I made up both projects, one in Node and one in Python (`make test` there), and they're small.
+Every request was for a commit, and I only see the first action. `CLAUDE.md` already listed the
+test command every time, with no line too. The tests don't read the README, so I'm not saying
+running them was the right call.
 
 ## Which agent needs me?
 
